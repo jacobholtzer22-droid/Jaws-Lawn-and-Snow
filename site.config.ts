@@ -1106,7 +1106,7 @@ export const site = {
       "Jaws Lawn & Snow — Lawn Care & Snow Removal | Canton & Belleville, MI",
     description:
       "Belleville-based lawn care and snow removal serving Canton, Belleville, Van Buren Township, Ypsilanti, Ann Arbor and Saline. Mowing, cleanups, plowing, and salting. Get a free quote.",
-    url: "https://www.jawslawnandsnow.com", // canonical host = www (matches the live redirect)
+    url: "https://www.jawslawnmi.com", // canonical host = www (jawslawnmi.com is the live domain, 12-09)
     pages: {
       home: {
         title:
