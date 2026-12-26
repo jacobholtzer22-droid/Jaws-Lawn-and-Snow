@@ -12,6 +12,9 @@ export default function SeasonHero() {
   const { hero, business, trust } = site;
   const active = hero.seasons[hero.defaultSeason];
   const heroImage = site.images[active.imageKey];
+  const quickLinks = hero.quickLinks.slugs.flatMap((slug) =>
+    site.serviceCategories.filter((c) => c.slug === slug),
+  );
 
   return (
     <section
@@ -71,6 +74,30 @@ export default function SeasonHero() {
               {business.phoneDisplay}
             </PhoneLink>
           </div>
+
+          {/* Quick links to the most-asked-for service pages */}
+          <nav
+            aria-label={hero.quickLinks.label}
+            className="mt-8 animate-fade-up"
+            style={{ animationDelay: "320ms" }}
+          >
+            <p className="text-sm font-semibold text-birch/85">
+              {hero.quickLinks.label}
+            </p>
+            <ul className="mt-3 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+              {quickLinks.map(({ slug, label, icon: Icon }) => (
+                <li key={slug}>
+                  <Link
+                    href={`/services/${slug}`}
+                    className="btn min-h-[44px] w-full border border-birch/30 bg-loam/50 px-3 py-2.5 text-birch hover:border-birch/70 hover:bg-loam/70 sm:px-4"
+                  >
+                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           {/* Trust strip */}
           <div
