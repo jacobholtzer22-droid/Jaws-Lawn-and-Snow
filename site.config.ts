@@ -187,6 +187,12 @@ export const site = {
   hero: {
     defaultSeason: "summer" as SeasonKey,
     switchLabel: "Choose a season",
+    /* Quick service buttons under the hero CTAs. `slugs` are serviceCategories
+     * slugs, in display order; label, icon and link come from the category. */
+    quickLinks: {
+      label: "Popular services",
+      slugs: ["snow-removal", "lawn-care", "landscaping", "stump-grinding"],
+    },
     seasons: {
       summer: {
         tabLabel: "Summer",
